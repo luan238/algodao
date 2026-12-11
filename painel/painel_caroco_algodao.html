@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotações do Caroço de Algodão — Praças e Fontes</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --laranja: #f58220; --laranja-escuro: #e86c0b; --laranja-claro: #fff3e9; --laranja-suave: #f9cfa8;
+      --verde: #159447; --verde-claro: #eaf8ef; --vermelho: #d64545; --vermelho-claro: #fff0f0;
+      --azul: #14213d; --texto-2: #647085; --fundo: #f5f7fa; --card: #ffffff; --borda: #e1e6ed;
+      --sombra: 0 3px 14px rgba(20, 33, 61, 0.07); --raio: 13px;
+      --c-imea: #2563eb; --c-aiba: #16a34a; --c-conab: #8b5cf6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--fundo); color: var(--azul);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { padding: 18px 22px 24px; }
+    button, select, input { font: inherit; }
+    .dashboard { width: 100%; max-width: 1780px; margin: 0 auto; }
+
+    .topo { display: flex; align-items: center; justify-content: space-between; margin: 0 3px 16px; gap: 14px; flex-wrap: wrap; }
+    .titulo-wrap { display: flex; align-items: center; gap: 13px; }
+    .titulo-icone { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: #fff;
+      font-size: 22px; background: var(--laranja); box-shadow: 0 6px 16px rgba(245, 130, 32, 0.22); }
+    h1 { margin: 0; font-size: 25px; line-height: 1.12; letter-spacing: -0.5px; }
+    .subtitulo { margin: 4px 0 0; color: var(--texto-2); font-size: 13px; }
+    .data-base { color: #47536a; font-size: 13px; display: flex; gap: 8px; align-items: center; }
+
+    .card { background: var(--card); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra); }
+    .estado { display: none; margin: 0 0 14px; padding: 11px 14px; border-radius: 10px; background: var(--vermelho-claro);
+      color: var(--vermelho); font-size: 12px; white-space: pre-wrap; }
+    .estado.aviso { background: #fff7e6; color: #9a5b00; }
+
+    /* Fontes */
+    .fontes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .fonte-card { padding: 13px 15px; border-top: 4px solid var(--cor); display: flex; flex-direction: column; gap: 6px; }
+    .fonte-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .fonte-nome { font-size: 15px; font-weight: 760; display: flex; align-items: center; gap: 8px; }
+    .fonte-desc { font-size: 11.5px; color: var(--texto-2); line-height: 1.45; }
+    .fonte-meta { display: flex; gap: 7px; flex-wrap: wrap; }
+
+    .badge-fonte { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 750; padding: 3px 8px;
+      border-radius: 999px; color: #fff; background: var(--cor); white-space: nowrap; letter-spacing: .2px; }
+    .chip { font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: #f2f4f7; color: #566176; white-space: nowrap; }
+    .chip.ok { background: var(--verde-claro); color: var(--verde); }
+    .chip.velho { background: #fff7e6; color: #9a5b00; }
+
+    /* Estatísticas */
+    .estatisticas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .estat { padding: 13px 15px; }
+    .estat-label { color: #566176; font-size: 11px; }
+    .estat-valor { font-size: 21px; font-weight: 760; letter-spacing: -0.6px; margin-top: 6px; white-space: nowrap; }
+    .estat-nota { font-size: 10.5px; margin-top: 5px; color: var(--texto-2); display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+
+    .insight { border: 1px solid #f6b77f; border-radius: var(--raio); background: #fff8f2; padding: 13px 16px;
+      display: grid; grid-template-columns: 38px 1fr; gap: 12px; align-items: center; margin-bottom: 8px; }
+    .insight-icone { width: 38px; height: 38px; border: 1px solid var(--laranja); border-radius: 50%; display: grid; place-items: center; color: var(--laranja); }
+    .insight-principal { color: var(--laranja-escuro); font-size: 13px; font-weight: 720; line-height: 1.45; }
+    .insight-secundario { color: #5f697a; font-size: 12px; margin-top: 4px; line-height: 1.5; }
+
+    .secao-titulo { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin: 26px 3px 12px; flex-wrap: wrap; }
+    .secao-titulo h2 { margin: 0; font-size: 19px; letter-spacing: -0.4px; }
+    .secao-titulo p { margin: 4px 0 0; color: var(--texto-2); font-size: 12px; }
+
+    .abas { display: flex; border: 1px solid #d8dde5; border-radius: 8px; overflow: hidden; background: #fff; }
+    .abas button { border: 0; border-right: 1px solid #d8dde5; background: #fff; color: #4f596b; padding: 8px 16px; cursor: pointer; font-size: 12px; white-space: nowrap; }
+    .abas button:last-child { border-right: 0; }
+    .abas button.ativo { background: var(--laranja); color: #fff; font-weight: 600; }
+    .abas.pequenas button { padding: 6px 12px; font-size: 11px; }
+
+    /* Filtros */
+    .filtros { padding: 14px 16px; margin-bottom: 14px; }
+    .filtros-grid { display: grid; grid-template-columns: minmax(220px, auto) repeat(3, minmax(140px, 1fr)) auto auto; gap: 12px; align-items: end; }
+    .campo label { display: block; margin: 0 0 5px 2px; font-size: 11px; color: #465166; font-weight: 600; white-space: nowrap; }
+    .campo select { width: 100%; height: 38px; border: 1px solid #cfd6df; border-radius: 8px; background: #fff; color: var(--azul); padding: 0 11px; font-size: 12px; }
+    .campo select:focus { border-color: var(--laranja); box-shadow: 0 0 0 3px rgba(245, 130, 32, .12); outline: none; }
+    .check { display: flex; align-items: center; gap: 7px; height: 38px; font-size: 12px; color: #465166; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .check input { accent-color: var(--laranja); width: 15px; height: 15px; }
+    .botao-limpar { height: 38px; padding: 0 14px; border: 1px solid #cfd6df; border-radius: 8px; background: #fff; color: #4f596b; cursor: pointer; font-size: 12px; white-space: nowrap; }
+    .botao-limpar:hover { border-color: var(--laranja); color: var(--laranja-escuro); }
+    .dica { color: var(--texto-2); font-size: 11px; margin: 9px 2px 0; }
+
+    /* Gráficos */
+    .linha-larga { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px; margin-bottom: 14px; }
+    .grafico-card { padding: 15px 17px 12px; display: flex; flex-direction: column; }
+    .card-cabecalho { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 10px; flex-wrap: wrap; }
+    .card-titulo { margin: 0; font-size: 15px; letter-spacing: -0.2px; }
+    .card-sub { margin: 3px 0 0; color: var(--texto-2); font-size: 11px; }
+    .grafico-wrap { position: relative; height: 380px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 10px; }
+    .tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      background: var(--laranja-claro); color: var(--azul); border: 1px solid var(--laranja-suave); }
+    .tag-cor { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .tag small { color: var(--texto-2); font-weight: 600; }
+    .tag button { border: 0; background: transparent; color: var(--texto-2); cursor: pointer; font-size: 14px; line-height: 1; padding: 0 2px; }
+    .tag button:hover { color: var(--vermelho); }
+    .btn-mini { height: 26px; padding: 0 10px; border-radius: 7px; border: 1px solid #d8dde5; background: #fff; color: #4f596b; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .btn-mini:hover { border-color: var(--laranja); color: var(--laranja-escuro); }
+
+    /* Tabela */
+    .detalhamento { padding: 13px 16px 14px; }
+    .tabela-wrap { max-height: 520px; overflow: auto; border: 1px solid #dfe4ea; border-radius: 9px; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    thead { position: sticky; top: 0; z-index: 2; }
+    th { background: #f7f8fa; color: #344056; font-weight: 700; text-align: left; padding: 9px 11px; border-bottom: 1px solid #dfe4ea; white-space: nowrap; }
+    td { padding: 8px 11px; border-bottom: 1px solid #e7ebf0; color: #465166; white-space: nowrap; }
+    th.num, td.num { text-align: right; }
+    td.forte { color: var(--azul); font-weight: 700; }
+    td .alta { color: var(--verde); font-weight: 650; }
+    td .baixa { color: var(--vermelho); font-weight: 650; }
+    tbody tr { cursor: pointer; }
+    tbody tr:nth-child(even) { background: #fbfcfd; }
+    tbody tr:hover { background: #fff6ed; }
+    tbody tr.selecionada, tbody tr.selecionada:hover { background: var(--laranja-claro); box-shadow: inset 3px 0 0 var(--laranja); }
+
+    .ajuda { margin: 0 0 10px; border: 1px solid var(--borda); border-radius: 9px; background: #fbfcfd; overflow: hidden; }
+    .ajuda > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 7px 11px; font-size: 11.5px; font-weight: 650; color: #4f596b; }
+    .ajuda > summary::-webkit-details-marker { display: none; }
+    .ajuda[open] > summary { color: var(--laranja-escuro); background: var(--laranja-claro); border-bottom: 1px solid var(--laranja-suave); }
+    .ajuda-seta { margin-left: auto; font-size: 10px; transition: transform .18s; }
+    .ajuda[open] .ajuda-seta { transform: rotate(180deg); }
+    .ajuda-corpo { padding: 10px 13px 11px; font-size: 12px; line-height: 1.55; color: #4f596b; }
+    .ajuda-corpo ul { margin: 0; padding-left: 16px; }
+    .ajuda-corpo b { color: var(--azul); }
+
+    [hidden] { display: none !important; }
+    @media (max-width: 1280px) {
+      .estatisticas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .filtros-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1180px) {
+      .linha-larga, .fontes { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 720px) {
+      body { padding: 12px; }
+      .topo { align-items: flex-start; flex-direction: column; }
+      .estatisticas, .filtros-grid { grid-template-columns: 1fr; }
+      .estatisticas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card-cabecalho { flex-direction: column; }
+      .abas { width: 100%; overflow-x: auto; }
+      .abas button { flex: 1; }
+      .grafico-wrap { height: 300px; }
+      .estat-valor { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+<main class="dashboard">
+  <header class="topo">
+    <div class="titulo-wrap">
+      <div class="titulo-icone"><i class="fa-solid fa-cloud"></i></div>
+      <div>
+        <h1>Cotações do Caroço de Algodão</h1>
+        <p class="subtitulo">Preço por praça, com a fonte de cada cotação identificada (IMEA, AIBA e Conab)</p>
+      </div>
+    </div>
+    <div class="data-base"><i class="fa-regular fa-calendar"></i><span id="dataBase">Carregando...</span></div>
+  </header>
+
+  <div class="estado" id="mensagem"></div>
+
+  <!-- Fontes -->
+  <section class="fontes" id="fontes"></section>
+
+  <!-- Resumo -->
+  <section class="estatisticas" id="estatisticas"></section>
+
+  <article class="insight">
+    <div class="insight-icone"><i class="fa-regular fa-lightbulb"></i></div>
+    <div>
+      <div class="insight-principal" id="insightPrincipal">Carregando leitura do mercado...</div>
+      <div class="insight-secundario" id="insightSecundario"></div>
+    </div>
+  </article>
+
+  <div class="secao-titulo">
+    <div>
+      <h2>Praças e fontes</h2>
+      <p>Filtre por fonte, estado e frequência. Clique numa linha da tabela ou numa barra para levar a praça ao gráfico histórico.</p>
+    </div>
+  </div>
+
+  <section class="card filtros">
+    <div class="filtros-grid">
+      <div class="campo">
+        <label>Fonte</label>
+        <div class="abas pequenas" id="abasFonte">
+          <button type="button" data-fonte="" class="ativo">Todas</button>
+          <button type="button" data-fonte="IMEA">IMEA</button>
+          <button type="button" data-fonte="AIBA">AIBA</button>
+          <button type="button" data-fonte="CONAB">Conab</button>
+        </div>
+      </div>
+      <div class="campo"><label for="filtroUF">Estado</label><select id="filtroUF"></select></div>
+      <div class="campo"><label for="filtroFreq">Frequência</label><select id="filtroFreq"></select></div>
+      <div class="campo"><label for="filtroNivel">Nível de preço</label><select id="filtroNivel"></select></div>
+      <label class="check"><input type="checkbox" id="soRecentes" checked /> Só cotações recentes</label>
+      <button type="button" class="botao-limpar" id="limparFiltros"><i class="fa-solid fa-rotate-left"></i> Limpar filtros</button>
+    </div>
+    <p class="dica">"Recente" = cotação dos últimos <span id="diasRecente">45</span> dias. Praças antigas continuam disponíveis desmarcando a opção.</p>
+  </section>
+
+  <section class="linha-larga">
+    <article class="card grafico-card">
+      <div class="card-cabecalho">
+        <div>
+          <h3 class="card-titulo">Histórico por praça</h3>
+          <p class="card-sub" id="subHistorico">R$ por tonelada</p>
+        </div>
+        <div class="abas pequenas" id="abasPeriodo">
+          <button type="button" data-periodo="30">1 mês</button>
+          <button type="button" data-periodo="91">3 meses</button>
+          <button type="button" data-periodo="182">6 meses</button>
+          <button type="button" data-periodo="365" class="ativo">1 ano</button>
+          <button type="button" data-periodo="730">2 anos</button>
+          <button type="button" data-periodo="0">Tudo</button>
+        </div>
+      </div>
+      <div class="tags" id="tags"></div>
+      <details class="ajuda">
+        <summary><i class="fa-regular fa-circle-question"></i> Como ler este gr&aacute;fico <i class="fa-solid fa-chevron-down ajuda-seta"></i></summary>
+        <div class="ajuda-corpo"><ul>
+          <li>Cada linha &eacute; uma <b>pra&ccedil;a + fonte</b>. Linha <b>cheia</b> = IMEA ou AIBA (di&aacute;rio); <b>tracejada</b> = Conab (semanal ou mensal).</li>
+          <li>A mesma regi&atilde;o pode aparecer em duas fontes (ex.: oeste da BA na AIBA e m&eacute;dia da BA na Conab). Diferen&ccedil;as entre elas v&ecirc;m da metodologia de cada uma.</li>
+          <li>O pre&ccedil;o di&aacute;rio do IMEA s&oacute; come&ccedil;ou a ser guardado em dez/2026; por isso a linha de MT ainda &eacute; curta.</li>
+        </ul></div>
+      </details>
+      <div class="grafico-wrap"><canvas id="graficoHistorico"></canvas></div>
+    </article>
+
+    <article class="card grafico-card">
+      <div class="card-cabecalho">
+        <div>
+          <h3 class="card-titulo">Último preço por praça</h3>
+          <p class="card-sub" id="subBarras">Cor da barra = fonte</p>
+        </div>
+      </div>
+      <div class="tags" id="legendaFontes"></div>
+      <div class="grafico-wrap"><canvas id="graficoBarras"></canvas></div>
+    </article>
+  </section>
+
+  <section class="card detalhamento">
+    <h3 class="card-titulo">Cotações por praça</h3>
+    <p class="card-sub" id="subTabela"></p>
+    <div class="tabela-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Praça</th><th>UF</th><th>Fonte</th><th>Indicador</th>
+            <th class="num">Último preço (R$/t)</th><th>Data</th>
+            <th class="num">Var. anterior</th><th class="num">Var. 30 dias</th><th class="num">Var. 12 meses</th><th>Situação</th>
+          </tr>
+        </thead>
+        <tbody id="tabela"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  // =====================================================================
+  // CONFIGURAÇÃO
+  // =====================================================================
+  const LIMITE = 9999;
+  const DIAS_RECENTE = 45;
+  const DIA_MS = 86400000;
+  const $ = id => document.getElementById(id);
+  const f2 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const f1 = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+  const TABELAS_CAROCO = [
+    { nome: "T1_IMEA_cotacao_caroco_algodao", fonte: "IMEA" },
+    { nome: "T2_AIBA_cotacao_caroco_algodao", fonte: "AIBA" },
+    { nome: "T4_CONAB_cotacao_caroco_algodao", fonte: "CONAB" }
+  ];
+  const TABELA_SUB = "T3_IMEA_cotacao_subprodutos_algodao";
+  const COLUNAS = ["DATA", "PRODUTO", "FONTE", "UF", "PRACA", "INDICADOR", "FREQUENCIA", "VALOR", "UNIDADE"];
+
+  const FONTES = {
+    IMEA: { nome: "IMEA", cor: "#2563eb", icone: "fa-building-wheat",
+      desc: "Instituto Mato-grossense de Economia Agropecuária. Preço disponível diário de MT e média mensal de comercialização por macrorregião.",
+      link: "https://www.imea.com.br/imea-site/indicador-algodao" },
+    AIBA: { nome: "AIBA", cor: "#16a34a", icone: "fa-tractor",
+      desc: "Associação de Agricultores e Irrigantes da Bahia. Preço disponível diário do caroço no oeste baiano, com histórico desde jan/2025.",
+      link: "https://aiba.org.br/cotacoes/" },
+    CONAB: { nome: "Conab", cor: "#8b5cf6", icone: "fa-landmark",
+      desc: "Companhia Nacional de Abastecimento (Preços Agropecuários). Médias estaduais e municípios, preço ao produtor e atacado, semanal e mensal.",
+      link: "https://portaldeinformacoes.conab.gov.br/precos-agropecuarios.html" }
+  };
+
+  const ESTADOS = { BA: "Bahia", GO: "Goiás", MA: "Maranhão", MG: "Minas Gerais", MS: "Mato Grosso do Sul",
+    MT: "Mato Grosso", PI: "Piauí", TO: "Tocantins", SP: "São Paulo", PR: "Paraná", CE: "Ceará" };
+  const FREQ_TXT = { diaria: "diário", semanal: "semanal", mensal: "mensal" };
+  const PALETA = ["#f58220", "#2563eb", "#16a34a", "#dc2626", "#8b5cf6", "#0891b2", "#db2777", "#ca8a04", "#0f766e", "#92400e", "#4338ca", "#65a30d"];
+  const corUnica = i => i < PALETA.length ? PALETA[i] : `hsl(${Math.round((i * 137.508) % 360)}, 65%, ${i % 2 ? 38 : 50}%)`;
+
+  // =====================================================================
+  // UTILITÁRIOS
+  // =====================================================================
+  const texto = v => String(v ?? "").trim();
+  const normalizar = s => texto(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  function numero(v) {
+    if (typeof v === "number") return v;
+    const s = texto(v);
+    if (!s) return NaN;
+    return Number(s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s);
+  }
+  function diaDe(v) {
+    if (v == null || v === "") return NaN;
+    if (typeof v === "number") return Math.floor((v > 1e11 ? v : v * 1000) / DIA_MS);
+    const s = texto(v);
+    let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]) / DIA_MS;
+    m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+    if (m) return Date.UTC(+m[3], +m[2] - 1, +m[1]) / DIA_MS;
+    const d = new Date(s);
+    return Number.isNaN(d.getTime()) ? NaN : Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DIA_MS;
+  }
+  const dataTxt = t => new Date(t * DIA_MS).toLocaleDateString("pt-BR", { timeZone: "UTC" });
+  const dataCurta = t => new Date(t * DIA_MS).toLocaleDateString("pt-BR", { timeZone: "UTC", day: "2-digit", month: "2-digit", year: "2-digit" });
+  const fmtReal = v => v == null || !Number.isFinite(v) ? "–" : `R$ ${f2.format(v)}`;
+  function fmtPct(v) {
+    if (v == null || !Number.isFinite(v)) return "–";
+    const sinal = v > 0.05 ? "+" : v < -0.05 ? "−" : "";
+    return `${sinal}${f1.format(Math.abs(v))}%`;
+  }
+  const classeVar = v => v == null || !Number.isFinite(v) ? "" : v > 0.05 ? "alta" : v < -0.05 ? "baixa" : "";
+  const variacao = (a, b) => Number.isFinite(a) && Number.isFinite(b) && b ? (a / b - 1) * 100 : null;
+  const media = l => { const v = l.filter(Number.isFinite); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const escapeHtml = v => texto(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function valorAte(serie, t) {
+    let lo = 0, hi = serie.length - 1, achado = -1;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (serie[mid].t <= t) { achado = mid; lo = mid + 1; } else hi = mid - 1; }
+    return achado >= 0 ? serie[achado].c : null;
+  }
+  const badgeFonte = f => `<span class="badge-fonte" style="--cor:${FONTES[f]?.cor || "#64748b"}">${escapeHtml(FONTES[f]?.nome || f)}</span>`;
+  function mostrarMsg(msg, aviso = false) { const el = $("mensagem"); el.textContent = msg; el.classList.toggle("aviso", aviso); el.style.display = "block"; }
+
+  // =====================================================================
+  // LEITURA NO GAIO
+  // =====================================================================
+  function consultar(tabela, colunas) {
+    return context.query.select(colunas).from(tabela).limit(LIMITE).run().then(r => r ?? []);
+  }
+  // Tenta o nome da tabela e das colunas como criados e em maiúsculas/minúsculas.
+  async function lerTabela(nome) {
+    const erros = [];
+    for (const t of [...new Set([nome, nome.toUpperCase(), nome.toLowerCase()])]) {
+      for (const cols of [COLUNAS, COLUNAS.map(c => c.toLowerCase())]) {
+        try {
+          const linhas = await consultar(t, cols);
+          if (linhas.length) return linhas;
+          erros.push(`${t}: 0 linhas`);
+        } catch (e) { erros.push(`${t}: ${e?.message || e}`); }
+      }
+    }
+    throw new Error(erros.join(" | "));
+  }
+  const pegar = (r, nome) => { const k = Object.keys(r).find(x => x.toUpperCase() === nome); return k ? r[k] : undefined; };
+
+  // =====================================================================
+  // ESTADO
+  // =====================================================================
+  const S = { series: [], sub: [], ultimaGeral: NaN, sel: [], filtro: { fonte: "", uf: "", freq: "", nivel: "", recentes: true }, periodo: 365 };
+  const graficos = {};
+
+  function rotuloIndicador(s) {
+    const i = normalizar(s.indicador);
+    if (s.fonte === "CONAB") {
+      const tipo = i.includes("atacado") ? "Atacado" : "Produtor";
+      const nivel = i.includes("municip") ? "município" : "média UF";
+      return `${tipo} · ${FREQ_TXT[s.freq] || s.freq} · ${nivel}`;
+    }
+    if (i.includes("mensal")) return "Média mensal de comercialização";
+    return "Disponível · diário";
+  }
+  function nivelPreco(s) { return normalizar(s.indicador).includes("atacado") ? "atacado" : "produtor"; }
+  function nomePraca(s) {
+    if (ESTADOS[s.uf] && normalizar(s.praca) === normalizar(ESTADOS[s.uf])) return `${s.praca} (estado)`;
+    return `${s.praca}/${s.uf}`;
+  }
+
+  function montarSeries(linhas) {
+    const mapa = new Map();
+    for (const r of linhas) {
+      const fonte = texto(pegar(r, "FONTE")).toUpperCase();
+      const uf = texto(pegar(r, "UF")).toUpperCase();
+      const praca = texto(pegar(r, "PRACA"));
+      const indicador = texto(pegar(r, "INDICADOR"));
+      const t = diaDe(pegar(r, "DATA"));
+      const c = numero(pegar(r, "VALOR"));
+      if (!fonte || !praca || !Number.isFinite(t) || !Number.isFinite(c) || c <= 0) continue;
+      const chave = `${fonte}|${uf}|${praca}|${indicador}`;
+      if (!mapa.has(chave)) mapa.set(chave, { chave, fonte, uf, praca, indicador, freq: normalizar(pegar(r, "FREQUENCIA")), pontos: new Map() });
+      mapa.get(chave).pontos.set(t, c);
+    }
+    return [...mapa.values()].map((s, id) => {
+      const serie = [...s.pontos.entries()].map(([t, c]) => ({ t, c })).sort((a, b) => a.t - b.t);
+      const ult = serie[serie.length - 1], ant = serie[serie.length - 2];
+      const x = { ...s, id, serie, ult, nivel: "", rotulo: "", nome: "" };
+      delete x.pontos;
+      x.rotulo = rotuloIndicador(x); x.nivel = nivelPreco(x); x.nome = nomePraca(x);
+      x.varAnt = ant ? variacao(ult.c, ant.c) : null;
+      const v30 = valorAte(serie, ult.t - 30), v365 = valorAte(serie, ult.t - 365);
+      x.var30 = v30 != null && serie[0].t <= ult.t - 30 ? variacao(ult.c, v30) : null;
+      x.var365 = v365 != null && serie[0].t <= ult.t - 365 ? variacao(ult.c, v365) : null;
+      return x;
+    });
+  }
+
+  const recente = s => s.ult.t >= S.ultimaGeral - DIAS_RECENTE;
+  // Série "principal" de cada praça: diária (IMEA/AIBA) ou média estadual semanal ao produtor (Conab).
+  const principal = s => recente(s) && (s.fonte === "CONAB"
+    ? s.freq === "semanal" && s.nivel === "produtor" && !normalizar(s.indicador).includes("municip")
+    : s.freq === "diaria");
+
+  function filtradas() {
+    const f = S.filtro;
+    return S.series.filter(s => (!f.fonte || s.fonte === f.fonte) && (!f.uf || s.uf === f.uf) &&
+      (!f.freq || s.freq === f.freq) && (!f.nivel || s.nivel === f.nivel) && (!f.recentes || recente(s)));
+  }
+
+  // =====================================================================
+  // RENDERIZAÇÃO
+  // =====================================================================
+  function renderFontes() {
+    $("fontes").innerHTML = Object.entries(FONTES).map(([id, F]) => {
+      const ss = S.series.filter(s => s.fonte === id);
+      const ult = ss.length ? Math.max(...ss.map(s => s.ult.t)) : NaN;
+      const pracas = new Set(ss.map(s => `${s.uf}|${s.praca}`)).size;
+      const ufs = [...new Set(ss.map(s => s.uf))].sort().join(", ");
+      const velho = Number.isFinite(ult) && ult < S.ultimaGeral - DIAS_RECENTE;
+      return `<article class="card fonte-card" style="--cor:${F.cor}">
+        <div class="fonte-topo">
+          <div class="fonte-nome"><i class="fa-solid ${F.icone}" style="color:${F.cor}"></i>${F.nome}</div>
+          <a class="chip" href="${F.link}" target="_blank" rel="noopener" style="text-decoration:none"><i class="fa-solid fa-arrow-up-right-from-square"></i> site</a>
+        </div>
+        <div class="fonte-desc">${F.desc}</div>
+        <div class="fonte-meta">
+          <span class="chip">${pracas} praça${pracas === 1 ? "" : "s"}${ufs ? ` · ${ufs}` : ""}</span>
+          <span class="chip ${ss.length ? (velho ? "velho" : "ok") : "velho"}">${ss.length ? `Última: ${dataTxt(ult)}` : "Sem dados"}</span>
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  function renderResumo() {
+    const princ = S.series.filter(principal);
+    const ord = [...princ].sort((a, b) => b.ult.c - a.ult.c);
+    const maior = ord[0], menor = ord[ord.length - 1];
+    const med = media(princ.map(s => s.ult.c));
+    const subUlt = nomeSub => { const x = S.sub.find(s => normalizar(s.indicador).includes(nomeSub)); return x ? x : null; };
+    const oleo = subUlt("oleo"), torta = subUlt("torta");
+    const cartao = (label, valor, nota) => `<article class="card estat"><div class="estat-label">${label}</div><div class="estat-valor">${valor}</div><div class="estat-nota">${nota}</div></article>`;
+    $("estatisticas").innerHTML = [
+      cartao("Média das praças principais", fmtReal(med), `${princ.length} praças com cotação recente · R$/t`),
+      cartao("Maior preço (praças principais)", fmtReal(maior?.ult.c), maior ? `${escapeHtml(maior.nome)} ${badgeFonte(maior.fonte)}` : "–"),
+      cartao("Menor preço (praças principais)", fmtReal(menor?.ult.c), menor ? `${escapeHtml(menor.nome)} ${badgeFonte(menor.fonte)}` : "–"),
+      cartao("Diferença maior × menor", maior && menor ? fmtReal(maior.ult.c - menor.ult.c) : "–", maior && menor ? `${fmtPct(variacao(maior.ult.c, menor.ult.c))} acima da praça mais barata` : "–"),
+      cartao("Óleo de algodão (MT)", fmtReal(oleo?.ult.c), oleo ? `${dataTxt(oleo.ult.t)} ${badgeFonte("IMEA")}` : "Tabela T3 sem dados"),
+      cartao("Torta de algodão (MT)", fmtReal(torta?.ult.c), torta ? `${dataTxt(torta.ult.t)} ${badgeFonte("IMEA")}` : "Tabela T3 sem dados")
+    ].join("");
+
+    if (maior && menor) {
+      $("insightPrincipal").textContent = `Caroço mais caro em ${maior.nome} (${FONTES[maior.fonte].nome}): ${fmtReal(maior.ult.c)}/t; mais barato em ${menor.nome} (${FONTES[menor.fonte].nome}): ${fmtReal(menor.ult.c)}/t.`;
+      const mt = princ.find(s => s.fonte === "IMEA" && s.uf === "MT"), ba = princ.find(s => s.fonte === "AIBA");
+      const partes = [];
+      if (mt && ba) partes.push(`Oeste da BA está ${fmtPct(variacao(ba.ult.c, mt.ult.c))} em relação a MT (${fmtReal(ba.ult.c - mt.ult.c)}/t), pelas fontes regionais AIBA e IMEA.`);
+      const sobe = princ.filter(s => (s.var30 ?? 0) > 0.05).length, cai = princ.filter(s => (s.var30 ?? 0) < -0.05).length;
+      if (sobe + cai) partes.push(`Em 30 dias: ${sobe} praça(s) subiram e ${cai} caíram.`);
+      partes.push("As fontes têm metodologias diferentes (disponível diário × média semanal ao produtor); compare tendências e não só o nível.");
+      $("insightSecundario").textContent = partes.join(" ");
+    }
+  }
+
+  function preencherSelect(id, opcoes, valor) {
+    $(id).innerHTML = opcoes.map(([v, t]) => `<option value="${escapeHtml(v)}"${v === valor ? " selected" : ""}>${escapeHtml(t)}</option>`).join("");
+  }
+  function renderFiltros() {
+    const ufs = [...new Set(S.series.map(s => s.uf))].sort();
+    preencherSelect("filtroUF", [["", "Todos os estados"], ...ufs.map(u => [u, `${ESTADOS[u] || u} (${u})`])], S.filtro.uf);
+    preencherSelect("filtroFreq", [["", "Todas"], ["diaria", "Diária"], ["semanal", "Semanal"], ["mensal", "Mensal"]], S.filtro.freq);
+    preencherSelect("filtroNivel", [["", "Todos"], ["produtor", "Recebido pelo produtor / disponível"], ["atacado", "Atacado"]], S.filtro.nivel);
+    document.querySelectorAll("#abasFonte button").forEach(b => b.classList.toggle("ativo", b.dataset.fonte === S.filtro.fonte));
+    $("soRecentes").checked = S.filtro.recentes;
+  }
+
+  function renderTabela() {
+    const lista = filtradas().sort((a, b) => b.ult.c - a.ult.c);
+    $("subTabela").textContent = `${lista.length} séries (praça + fonte + indicador) · ordenadas do maior para o menor preço · clique para levar ao gráfico`;
+    const v = x => `<span class="${classeVar(x)}">${fmtPct(x)}</span>`;
+    $("tabela").innerHTML = lista.map(s => `<tr data-id="${s.id}" class="${S.sel.includes(s.id) ? "selecionada" : ""}">
+      <td class="forte">${escapeHtml(s.praca)}</td><td>${escapeHtml(s.uf)}</td><td>${badgeFonte(s.fonte)}</td>
+      <td>${escapeHtml(s.rotulo)}</td><td class="num forte">${f2.format(s.ult.c)}</td><td>${dataTxt(s.ult.t)}</td>
+      <td class="num">${v(s.varAnt)}</td><td class="num">${v(s.var30)}</td><td class="num">${v(s.var365)}</td>
+      <td>${recente(s) ? '<span class="chip ok">Recente</span>' : '<span class="chip velho">Desatualizada</span>'}</td>
+    </tr>`).join("") || `<tr><td colspan="10">Nenhuma cotação com esses filtros.</td></tr>`;
+  }
+
+  function renderBarras() {
+    // Uma barra por praça + fonte + nível: fica a série mais frequente (diária > semanal > mensal).
+    const ORDEM = { diaria: 0, semanal: 1, mensal: 2 };
+    const melhor = new Map();
+    filtradas().filter(recente).forEach(s => {
+      const k = `${s.fonte}|${s.uf}|${s.praca}|${s.nivel}|${normalizar(s.indicador).includes("municip")}`;
+      const atual = melhor.get(k);
+      if (!atual || (ORDEM[s.freq] ?? 9) < (ORDEM[atual.freq] ?? 9)) melhor.set(k, s);
+    });
+    const lista = [...melhor.values()].sort((a, b) => b.ult.c - a.ult.c);
+    $("subBarras").textContent = `${lista.length} praças recentes nos filtros (série mais frequente de cada) · cor da barra = fonte`;
+    $("legendaFontes").innerHTML = Object.entries(FONTES).map(([id, F]) => `<span class="tag"><span class="tag-cor" style="background:${F.cor}"></span>${F.nome}</span>`).join("");
+    graficos.barras?.destroy();
+    graficos.barras = new Chart($("graficoBarras"), {
+      type: "bar",
+      data: {
+        labels: lista.map(s => `${s.nome}${s.nivel === "atacado" ? " (atacado)" : ""} · ${FONTES[s.fonte].nome}`),
+        datasets: [{ data: lista.map(s => s.ult.c), backgroundColor: lista.map(s => FONTES[s.fonte].cor + (S.sel.includes(s.id) ? "" : "b3")),
+          borderColor: lista.map(s => S.sel.includes(s.id) ? "#14213d" : "transparent"), borderWidth: 2, borderRadius: 5 }]
+      },
+      options: {
+        indexAxis: "y", maintainAspectRatio: false, animation: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: {
+          label: c => ` ${fmtReal(c.raw)}/t · ${lista[c.dataIndex].rotulo} · ${dataTxt(lista[c.dataIndex].ult.t)}` } } },
+        scales: { x: { ticks: { callback: v => f2.format(v).replace(",00", "") }, grid: { color: "#eef1f5" } }, y: { ticks: { font: { size: 10.5 } }, grid: { display: false } } },
+        onClick: (_, els) => { if (els.length) alternar(lista[els[0].index].id); }
+      }
+    });
+  }
+
+  function renderHistorico() {
+    const sel = S.sel.map(id => S.series[id]).filter(Boolean);
+    $("tags").innerHTML = sel.map((s, i) => `<span class="tag"><span class="tag-cor" style="background:${corUnica(i)}"></span>${escapeHtml(s.nome)} <small>${FONTES[s.fonte].nome} · ${escapeHtml(s.rotulo)}</small><button type="button" data-rem="${s.id}" title="Remover">×</button></span>`).join("")
+      + `<button type="button" class="btn-mini" id="btnPrincipais">Praças principais</button><button type="button" class="btn-mini" id="btnLimparSel">Limpar</button>`;
+    $("btnPrincipais").onclick = () => { S.sel = S.series.filter(principal).map(s => s.id); renderTudoSel(); };
+    $("btnLimparSel").onclick = () => { S.sel = []; renderTudoSel(); };
+    document.querySelectorAll("[data-rem]").forEach(b => b.onclick = () => alternar(+b.dataset.rem));
+
+    const fim = sel.length ? Math.max(...sel.map(s => s.ult.t)) : S.ultimaGeral;
+    const inicio = S.periodo ? fim - S.periodo : -Infinity;
+    $("subHistorico").textContent = sel.length ? `R$ por tonelada · ${sel.length} série(s) · até ${dataTxt(fim)}` : "Selecione praças na tabela ou no gráfico de barras";
+    graficos.hist?.destroy();
+    graficos.hist = new Chart($("graficoHistorico"), {
+      type: "line",
+      data: { datasets: sel.map((s, i) => ({
+        label: `${s.nome} · ${FONTES[s.fonte].nome}`,
+        data: s.serie.filter(p => p.t >= inicio).map(p => ({ x: p.t, y: p.c })),
+        borderColor: corUnica(i), backgroundColor: corUnica(i), borderWidth: 2,
+        borderDash: s.fonte === "CONAB" ? [6, 4] : [], pointRadius: s.serie.length < 3 ? 4 : 0, pointHoverRadius: 4, tension: 0.15, spanGaps: true
+      })) },
+      options: {
+        maintainAspectRatio: false, animation: false, interaction: { mode: "nearest", intersect: false },
+        plugins: {
+          legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: { callbacks: { title: it => dataTxt(it[0].parsed.x), label: c => ` ${c.dataset.label}: ${fmtReal(c.parsed.y)}/t` } }
+        },
+        scales: {
+          x: { type: "linear", ticks: { callback: v => dataCurta(v), maxTicksLimit: 8 }, grid: { color: "#eef1f5" } },
+          y: { ticks: { callback: v => f2.format(v).replace(",00", "") }, grid: { color: "#eef1f5" } }
+        }
+      }
+    });
+  }
+
+  function alternar(id) {
+    S.sel = S.sel.includes(id) ? S.sel.filter(x => x !== id) : [...S.sel, id];
+    renderTudoSel();
+  }
+  function renderTudoSel() {
+    try { localStorage.setItem("cotacoesCaroco.sel", JSON.stringify(S.sel.map(id => S.series[id].chave))); } catch (e) {}
+    renderHistorico(); renderBarras(); renderTabela();
+  }
+  function renderFiltrado() { renderFiltros(); renderBarras(); renderTabela(); }
+
+  // =====================================================================
+  // EVENTOS
+  // =====================================================================
+  document.querySelectorAll("#abasFonte button").forEach(b => b.onclick = () => { S.filtro.fonte = b.dataset.fonte; renderFiltrado(); });
+  $("filtroUF").onchange = e => { S.filtro.uf = e.target.value; renderFiltrado(); };
+  $("filtroFreq").onchange = e => { S.filtro.freq = e.target.value; renderFiltrado(); };
+  $("filtroNivel").onchange = e => { S.filtro.nivel = e.target.value; renderFiltrado(); };
+  $("soRecentes").onchange = e => { S.filtro.recentes = e.target.checked; renderFiltrado(); };
+  $("limparFiltros").onclick = () => { S.filtro = { fonte: "", uf: "", freq: "", nivel: "", recentes: true }; renderFiltrado(); };
+  $("tabela").onclick = e => { const tr = e.target.closest("tr[data-id]"); if (tr) alternar(+tr.dataset.id); };
+  document.querySelectorAll("#abasPeriodo button").forEach(b => b.onclick = () => {
+    S.periodo = +b.dataset.periodo;
+    document.querySelectorAll("#abasPeriodo button").forEach(x => x.classList.toggle("ativo", x === b));
+    renderHistorico();
+  });
+
+  // =====================================================================
+  // INÍCIO
+  // =====================================================================
+  async function iniciar() {
+    $("diasRecente").textContent = DIAS_RECENTE;
+    if (typeof context === "undefined" || !context.query) {
+      mostrarMsg("O painel precisa rodar dentro do Gaio (objeto context não encontrado).");
+      $("dataBase").textContent = "Sem conexão com o Gaio";
+      return;
+    }
+    $("dataBase").textContent = "Carregando cotações do caroço...";
+    const falhas = [];
+    const blocos = await Promise.all(TABELAS_CAROCO.map(async tb => {
+      try { return await lerTabela(tb.nome); }
+      catch (e) { falhas.push(`${tb.nome} (${tb.fonte}): ${e.message}`); return []; }
+    }));
+    let sub = [];
+    try { sub = await lerTabela(TABELA_SUB); } catch (e) { falhas.push(`${TABELA_SUB}: ${e.message}`); }
+
+    S.series = montarSeries(blocos.flat());
+    S.sub = montarSeries(sub);
+    if (!S.series.length) {
+      mostrarMsg(`Nenhuma cotação de caroço encontrada.\n${falhas.join("\n")}`);
+      $("dataBase").textContent = "Sem dados";
+      return;
+    }
+    if (falhas.length) mostrarMsg(`Algumas tabelas não foram lidas:\n${falhas.join("\n")}`, true);
+
+    S.ultimaGeral = Math.max(...S.series.map(s => s.ult.t));
+    $("dataBase").textContent = `Última cotação: ${dataTxt(S.ultimaGeral)} · ${S.series.length} séries`;
+
+    try {
+      const salvo = JSON.parse(localStorage.getItem("cotacoesCaroco.sel") || "[]");
+      S.sel = salvo.map(ch => S.series.find(s => s.chave === ch)?.id).filter(id => id != null);
+    } catch (e) {}
+    if (!S.sel.length) S.sel = S.series.filter(principal).map(s => s.id);
+
+    renderFontes(); renderResumo(); renderFiltros(); renderTudoSel();
+  }
+  iniciar();
+</script>
+</body>
+</html>

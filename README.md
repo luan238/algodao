@@ -37,6 +37,8 @@ O IMEA publica torta de algodão, não farelo.
 - `T3_IMEA_cotacao_subprodutos_algodao`
 - `T4_CONAB_cotacao_caroco_algodao`
 
+
+
 ## Rodar localmente
 
 ```bash
