@@ -5,6 +5,7 @@ Lê os CSVs públicos do GitHub e grava:
 - T1_IMEA_cotacao_caroco_algodao        (caroço MT: diário + média mensal por macrorregião)
 - T2_AIBA_cotacao_caroco_algodao        (caroço oeste da BA: diário desde jan/2025)
 - T3_IMEA_cotacao_subprodutos_algodao   (óleo e torta de algodão, MT)
+- T4_CONAB_cotacao_caroco_algodao       (caroço BA, GO, MA, MS, PI, TO: média UF e municípios, semanal e mensal)
 
 Colunas: DATA, PRODUTO, FONTE, UF, PRACA, INDICADOR, FREQUENCIA, VALOR,
 UNIDADE, VARIACAO_PCT, SAFRA, COLETADO_EM.
@@ -19,6 +20,7 @@ TABELAS = {
     "T1_IMEA_cotacao_caroco_algodao": ("caroco_algodao.csv", "IMEA"),
     "T2_AIBA_cotacao_caroco_algodao": ("caroco_algodao.csv", "AIBA"),
     "T3_IMEA_cotacao_subprodutos_algodao": ("subprodutos_algodao.csv", "IMEA"),
+    "T4_CONAB_cotacao_caroco_algodao": ("caroco_algodao.csv", "CONAB"),
 }
 
 

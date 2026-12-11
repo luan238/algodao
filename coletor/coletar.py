@@ -5,6 +5,8 @@ Fontes primárias, APIs públicas sem login:
   A API só traz o valor mais recente de cada indicador; o histórico cresce a cada execução.
 - AIBA (Oeste da Bahia): https://aiba.org.br/wp-json/aiba/v1/quotes
   Traz histórico diário (até ~10 anos via parâmetro days).
+- CONAB (Preços Agropecuários): arquivos abertos semanais e mensais, por UF e por município
+  (BA, GO, MA, MS, PI, TO, CE...). Os arquivos cobrem só os meses recentes; o histórico cresce a cada execução.
 
 Saída (formato longo, acumulativo, sem apagar o que já existe):
 - data/caroco_algodao.csv
@@ -25,6 +27,19 @@ DADOS = RAIZ / "data"
 HEADERS = {"User-Agent": "Mozilla/5.0 (coletor-cotacoes-algodao; github.com/luan238/algodao)"}
 IMEA_API = "https://api1.imea.com.br/api/v2/mobile/cadeias/1/{}"  # cadeia 1 = algodão
 AIBA_API = "https://aiba.org.br/wp-json/aiba/v1/quotes"
+CONAB_ARQ = "https://portaldeinformacoes.conab.gov.br/downloads/arquivos/{}.txt"
+CONAB_ARQUIVOS = {  # arquivo: (frequência, nível geográfico)
+    "PrecosSemanalUF": ("semanal", "UF"),
+    "PrecosSemanalMunicipio": ("semanal", "municipio"),
+    "PrecosMensalUF": ("mensal", "UF"),
+    "PrecosMensalMunicipio": ("mensal", "municipio"),
+}
+UF_NOME = {"AC": "Acre", "AL": "Alagoas", "AM": "Amazonas", "AP": "Amapá", "BA": "Bahia", "CE": "Ceará",
+           "DF": "Distrito Federal", "ES": "Espírito Santo", "GO": "Goiás", "MA": "Maranhão",
+           "MG": "Minas Gerais", "MS": "Mato Grosso do Sul", "MT": "Mato Grosso", "PA": "Pará",
+           "PB": "Paraíba", "PE": "Pernambuco", "PI": "Piauí", "PR": "Paraná", "RJ": "Rio de Janeiro",
+           "RN": "Rio Grande do Norte", "RO": "Rondônia", "RR": "Roraima", "RS": "Rio Grande do Sul",
+           "SC": "Santa Catarina", "SE": "Sergipe", "SP": "São Paulo", "TO": "Tocantins"}
 
 COLUNAS = ["data", "produto", "fonte", "uf", "praca", "indicador", "frequencia",
            "valor", "unidade", "variacao_pct", "safra", "coletado_em"]
@@ -113,6 +128,53 @@ def coletar_aiba(agora: str, dias: int = 3650) -> pd.DataFrame:
     })
 
 
+def coletar_conab(agora: str) -> pd.DataFrame:
+    """Caroço de algodão (não confundir com 'algodão em caroço') nos arquivos abertos da Conab. R$/kg -> R$/t."""
+    import io
+    partes = []
+    for arquivo, (freq, nivel) in CONAB_ARQUIVOS.items():
+        url = CONAB_ARQ.format(arquivo)
+        print(f"  GET {url} ...", flush=True)
+        r = requests.get(url, headers=HEADERS, timeout=(10, 180))
+        r.raise_for_status()
+        d = pd.read_csv(io.BytesIO(r.content), sep=";", encoding="latin-1", dtype=str)
+        d.columns = d.columns.str.strip()
+        d = d.apply(lambda col: col.str.strip())
+        d = d[d["produto"].map(_sem_acento) == "caroco de algodao"].copy()
+        if d.empty:
+            continue
+        if freq == "semanal":  # "16-03-2026 - 20-03-2026" -> fim da semana
+            d["data"] = pd.to_datetime(d["data_inicial_final_semana"].str[-10:], format="%d-%m-%Y")
+        else:  # mês -> último dia do mês
+            d["data"] = pd.to_datetime(d["ano"] + "-" + d["mes"].str.zfill(2) + "-01") + pd.offsets.MonthEnd(0)
+        praca = d["nom_municipio"].str.replace(r"-[A-Z]{2}$", "", regex=True).str.title().str.replace(r"\b(Do|Da|De|Dos|Das)\b", lambda m: m.group(1).lower(), regex=True) if nivel == "municipio" \
+            else d["uf"].map(UF_NOME).fillna(d["uf"])
+        nivel_com = d["dsc_nivel_comercializacao"].map(_sem_acento)
+        tipo = nivel_com.map(lambda n: "atacado" if "atacado" in n else "recebido pelo produtor")
+        partes.append(pd.DataFrame({
+            "data": d["data"].dt.date.astype(str),
+            "produto": "caroco_algodao",
+            "fonte": "CONAB",
+            "uf": d["uf"],
+            "praca": praca,
+            "indicador": "Preço " + tipo + " " + freq + (" (média UF)" if nivel == "UF" else " (município)"),
+            "frequencia": freq,
+            "valor": (pd.to_numeric(d["valor_produto_kg"].str.replace(",", "."), errors="coerce") * 1000).round(2),
+            "unidade": "R$/t",
+            "variacao_pct": float("nan"),
+            "safra": "",
+            "coletado_em": agora,
+        }))
+    if not partes:
+        raise RuntimeError("CONAB: caroço de algodão não encontrado nos arquivos (layout mudou?)")
+    df = pd.concat(partes, ignore_index=True)
+    df = df[df["valor"] > 0].drop_duplicates()
+    # Variação % sobre a observação anterior da mesma série.
+    df = df.sort_values(["praca", "indicador", "data"])
+    df["variacao_pct"] = (df.groupby(["praca", "indicador"])["valor"].pct_change() * 100).round(2)
+    return df
+
+
 def mesclar(novo: pd.DataFrame, arquivo: Path) -> int:
     """Junta com o histórico já gravado. Na mesma chave, fica a coleta mais recente."""
     novo = novo[COLUNAS]
@@ -138,7 +200,7 @@ def mesclar(novo: pd.DataFrame, arquivo: Path) -> int:
 def main() -> int:
     agora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     partes, falhas = [], []
-    for nome, func in (("IMEA", coletar_imea), ("AIBA", coletar_aiba)):
+    for nome, func in (("IMEA", coletar_imea), ("AIBA", coletar_aiba), ("CONAB", coletar_conab)):
         try:
             df = func(agora)
             partes.append(df)
