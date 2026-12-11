@@ -27,12 +27,14 @@ TABELAS = {
 def ler(arquivo: str) -> pd.DataFrame:
     df = pd.read_csv(BASE + arquivo, dtype=str, keep_default_na=False)
     df.columns = [c.upper() for c in df.columns]
-    df["DATA"] = pd.to_datetime(df["DATA"]).dt.normalize()
+    # O Gaio cria as colunas de data como texto: grava "AAAA-MM-DD" (o painel lê esse formato).
+    df["DATA"] = pd.to_datetime(df["DATA"]).dt.strftime("%Y-%m-%d")
     df["VALOR"] = pd.to_numeric(df["VALOR"], errors="coerce").astype(float)
     df["VARIACAO_PCT"] = pd.to_numeric(df["VARIACAO_PCT"], errors="coerce").astype(float)
-    df["COLETADO_EM"] = pd.to_datetime(df["COLETADO_EM"], utc=True).dt.tz_localize(None)
+    df["COLETADO_EM"] = pd.to_datetime(df["COLETADO_EM"], utc=True).dt.strftime("%Y-%m-%d %H:%M:%S")
     for c in ["PRODUTO", "FONTE", "UF", "PRACA", "INDICADOR", "FREQUENCIA", "UNIDADE", "SAFRA"]:
         df[c] = df[c].astype(str).str.strip()
+    df["VARIACAO_PCT"] = df["VARIACAO_PCT"].where(df["VARIACAO_PCT"].notna(), None)
     return df.dropna(subset=["VALOR"]).sort_values(["PRODUTO", "FONTE", "PRACA", "INDICADOR", "DATA"])
 
 
