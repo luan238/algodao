@@ -124,7 +124,10 @@ def mesclar(novo: pd.DataFrame, arquivo: Path) -> int:
         antes = 0
         tudo = novo
     tudo["safra"] = tudo["safra"].astype(str).replace("nan", "")
+    tudo["valor"] = pd.to_numeric(tudo["valor"], errors="coerce").round(4)
+    # Mesmo valor: mantém a 1ª coleta (coletado_em = quando apareceu). Valor revisado: fica o mais recente.
     tudo = (tudo.sort_values("coletado_em")
+                .drop_duplicates(CHAVE + ["valor"], keep="first")
                 .drop_duplicates(CHAVE, keep="last")
                 .sort_values(["produto", "fonte", "praca", "indicador", "data"]))
     arquivo.parent.mkdir(parents=True, exist_ok=True)
