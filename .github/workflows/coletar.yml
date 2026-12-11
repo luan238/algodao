@@ -1,0 +1,49 @@
+name: Coletar cotações de algodão
+
+on:
+  schedule:
+    - cron: "40 21 * * 1-5"   # 18:40 em Brasília, dias úteis (depois das publicações do IMEA e da AIBA)
+  workflow_dispatch: {}       # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coleta-algodao
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Coletar
+        id: coleta
+        continue-on-error: true   # se uma fonte falhar, ainda grava a outra
+        run: python coletor/coletar.py
+
+      - name: Gravar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Sem dados novos."
+          else
+            git commit -m "dados: cotações $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Avisar falha de fonte
+        if: steps.coleta.outcome == 'failure'
+        run: |
+          echo "::error::Uma das fontes falhou. Veja o passo 'Coletar'."
+          exit 1
