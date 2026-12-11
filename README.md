@@ -31,8 +31,9 @@ O IMEA publica torta de algodão, não farelo.
 
 `gaio/carga_gaio.py` lê os CSVs pela URL raw do GitHub e gera:
 
-- `T1_cotacao_caroco_algodao_IMEA_AIBA`
-- `T2_cotacao_subprodutos_algodao_IMEA`
+- `T1_IMEA_cotacao_caroco_algodao`
+- `T2_AIBA_cotacao_caroco_algodao`
+- `T3_IMEA_cotacao_subprodutos_algodao`
 
 ## Rodar localmente
 

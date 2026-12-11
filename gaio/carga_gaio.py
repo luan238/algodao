@@ -2,8 +2,9 @@
 
 Rodar dentro do Gaio (o objeto `bucket` é fornecido pelo Gaio).
 Lê os CSVs públicos do GitHub e grava:
-- T1_cotacao_caroco_algodao_IMEA_AIBA   (caroço: MT diário + macrorregiões mensais, BA diário)
-- T2_cotacao_subprodutos_algodao_IMEA   (óleo e torta de algodão, MT)
+- T1_IMEA_cotacao_caroco_algodao        (caroço MT: diário + média mensal por macrorregião)
+- T2_AIBA_cotacao_caroco_algodao        (caroço oeste da BA: diário desde jan/2025)
+- T3_IMEA_cotacao_subprodutos_algodao   (óleo e torta de algodão, MT)
 
 Colunas: DATA, PRODUTO, FONTE, UF, PRACA, INDICADOR, FREQUENCIA, VALOR,
 UNIDADE, VARIACAO_PCT, SAFRA, COLETADO_EM.
@@ -13,9 +14,11 @@ import pandas as pd
 
 BASE = "https://raw.githubusercontent.com/luan238/algodao/main/data/"
 
+# nome da tabela: (arquivo, fonte)
 TABELAS = {
-    "T1_cotacao_caroco_algodao_IMEA_AIBA": "caroco_algodao.csv",
-    "T2_cotacao_subprodutos_algodao_IMEA": "subprodutos_algodao.csv",
+    "T1_IMEA_cotacao_caroco_algodao": ("caroco_algodao.csv", "IMEA"),
+    "T2_AIBA_cotacao_caroco_algodao": ("caroco_algodao.csv", "AIBA"),
+    "T3_IMEA_cotacao_subprodutos_algodao": ("subprodutos_algodao.csv", "IMEA"),
 }
 
 
@@ -31,9 +34,10 @@ def ler(arquivo: str) -> pd.DataFrame:
     return df.dropna(subset=["VALOR"]).sort_values(["PRODUTO", "FONTE", "PRACA", "INDICADOR", "DATA"])
 
 
-for tabela, arquivo in TABELAS.items():
+for tabela, (arquivo, fonte) in TABELAS.items():
     try:
         df = ler(arquivo)
+        df = df[df["FONTE"] == fonte]
     except Exception as erro:  # noqa: BLE001
         print(f"ERRO ao ler {arquivo}: {erro}. Tabela {tabela} mantida como estava.")
         continue
