@@ -38,13 +38,14 @@ def _sem_acento(txt: str) -> str:
 def _get_json(url: str, **params):
     for tentativa in range(3):
         try:
-            r = requests.get(url, params=params, headers=HEADERS, timeout=60)
+            print(f"  GET {url} ...", flush=True)
+            r = requests.get(url, params=params, headers=HEADERS, timeout=(10, 40))
             r.raise_for_status()
             return r.json()
         except Exception as erro:  # noqa: BLE001
             if tentativa == 2:
                 raise
-            print(f"  tentativa {tentativa + 1} falhou ({erro}); repetindo...")
+            print(f"  tentativa {tentativa + 1} falhou ({erro}); repetindo...", flush=True)
 
 
 def _produto_imea(nome: str) -> str | None:
