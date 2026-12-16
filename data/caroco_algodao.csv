@@ -468,6 +468,9 @@ data,produto,fonte,uf,praca,indicador,frequencia,valor,unidade,variacao_pct,safr
 2026-12-08,caroco_algodao,AIBA,BA,Oeste da Bahia,Preço de caroço de algodão disponível,diaria,953.33,R$/t,0.0,,2026-12-11T17:27:43Z
 2026-12-09,caroco_algodao,AIBA,BA,Oeste da Bahia,Preço de caroço de algodão disponível,diaria,953.33,R$/t,0.0,,2026-12-11T17:27:43Z
 2026-12-10,caroco_algodao,AIBA,BA,Oeste da Bahia,Preço de caroço de algodão disponível,diaria,953.33,R$/t,0.0,,2026-12-11T17:27:43Z
+2026-12-11,caroco_algodao,AIBA,BA,Oeste da Bahia,Preço de caroço de algodão disponível,diaria,953.33,R$/t,0.0,,2026-12-16T09:36:50Z
+2026-12-14,caroco_algodao,AIBA,BA,Oeste da Bahia,Preço de caroço de algodão disponível,diaria,953.33,R$/t,0.0,,2026-12-16T09:36:50Z
+2026-12-15,caroco_algodao,AIBA,BA,Oeste da Bahia,Preço de caroço de algodão disponível,diaria,953.33,R$/t,0.0,,2026-12-16T09:36:50Z
 2025-12-31,caroco_algodao,CONAB,BA,Bahia,Preço recebido pelo produtor mensal (média UF),mensal,1250.0,R$/t,,,2026-12-11T17:46:37Z
 2026-01-31,caroco_algodao,CONAB,BA,Bahia,Preço recebido pelo produtor mensal (média UF),mensal,1250.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-02-28,caroco_algodao,CONAB,BA,Bahia,Preço recebido pelo produtor mensal (média UF),mensal,1210.0,R$/t,-3.2,,2026-12-11T17:46:37Z
@@ -533,6 +536,7 @@ data,produto,fonte,uf,praca,indicador,frequencia,valor,unidade,variacao_pct,safr
 2026-11-20,caroco_algodao,CONAB,BA,Bahia,Preço recebido pelo produtor semanal (média UF),semanal,970.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-11-27,caroco_algodao,CONAB,BA,Bahia,Preço recebido pelo produtor semanal (média UF),semanal,970.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-12-04,caroco_algodao,CONAB,BA,Bahia,Preço recebido pelo produtor semanal (média UF),semanal,960.0,R$/t,-1.03,,2026-12-11T17:46:37Z
+2026-12-11,caroco_algodao,CONAB,BA,Bahia,Preço recebido pelo produtor semanal (média UF),semanal,950.0,R$/t,-1.04,,2026-12-16T09:36:50Z
 2025-12-31,caroco_algodao,CONAB,PI,Baixa Grande do Ribeiro,Preço recebido pelo produtor mensal (município),mensal,1220.0,R$/t,,,2026-12-11T17:46:37Z
 2025-12-05,caroco_algodao,CONAB,PI,Baixa Grande do Ribeiro,Preço recebido pelo produtor semanal (município),semanal,1250.0,R$/t,,,2026-12-11T17:46:37Z
 2025-12-12,caroco_algodao,CONAB,PI,Baixa Grande do Ribeiro,Preço recebido pelo produtor semanal (município),semanal,1230.0,R$/t,-1.6,,2026-12-11T17:46:37Z
@@ -622,6 +626,7 @@ data,produto,fonte,uf,praca,indicador,frequencia,valor,unidade,variacao_pct,safr
 2026-11-20,caroco_algodao,CONAB,GO,Cristalina,Preço atacado semanal (município),semanal,1200.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-11-27,caroco_algodao,CONAB,GO,Cristalina,Preço atacado semanal (município),semanal,1200.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-12-04,caroco_algodao,CONAB,GO,Cristalina,Preço atacado semanal (município),semanal,1200.0,R$/t,0.0,,2026-12-11T17:46:37Z
+2026-12-11,caroco_algodao,CONAB,GO,Cristalina,Preço atacado semanal (município),semanal,1200.0,R$/t,0.0,,2026-12-16T09:36:50Z
 2025-12-31,caroco_algodao,CONAB,GO,Cristalina,Preço recebido pelo produtor mensal (município),mensal,1300.0,R$/t,,,2026-12-11T17:46:37Z
 2025-12-05,caroco_algodao,CONAB,GO,Cristalina,Preço recebido pelo produtor semanal (município),semanal,1300.0,R$/t,,,2026-12-11T17:46:37Z
 2025-12-12,caroco_algodao,CONAB,GO,Cristalina,Preço recebido pelo produtor semanal (município),semanal,1300.0,R$/t,0.0,,2026-12-11T17:46:37Z
@@ -699,6 +704,7 @@ data,produto,fonte,uf,praca,indicador,frequencia,valor,unidade,variacao_pct,safr
 2026-11-20,caroco_algodao,CONAB,GO,Goiás,Preço atacado semanal (média UF),semanal,1200.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-11-27,caroco_algodao,CONAB,GO,Goiás,Preço atacado semanal (média UF),semanal,1200.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-12-04,caroco_algodao,CONAB,GO,Goiás,Preço atacado semanal (média UF),semanal,1200.0,R$/t,0.0,,2026-12-11T17:46:37Z
+2026-12-11,caroco_algodao,CONAB,GO,Goiás,Preço atacado semanal (média UF),semanal,1200.0,R$/t,0.0,,2026-12-16T09:36:50Z
 2025-12-31,caroco_algodao,CONAB,GO,Goiás,Preço recebido pelo produtor mensal (média UF),mensal,1120.0,R$/t,,,2026-12-11T17:46:37Z
 2026-01-31,caroco_algodao,CONAB,GO,Goiás,Preço recebido pelo produtor mensal (média UF),mensal,1130.0,R$/t,0.89,,2026-12-11T17:46:37Z
 2026-02-28,caroco_algodao,CONAB,GO,Goiás,Preço recebido pelo produtor mensal (média UF),mensal,1150.0,R$/t,1.77,,2026-12-11T17:46:37Z
@@ -764,6 +770,7 @@ data,produto,fonte,uf,praca,indicador,frequencia,valor,unidade,variacao_pct,safr
 2026-11-20,caroco_algodao,CONAB,GO,Goiás,Preço recebido pelo produtor semanal (média UF),semanal,980.0,R$/t,-2.97,,2026-12-11T17:46:37Z
 2026-11-27,caroco_algodao,CONAB,GO,Goiás,Preço recebido pelo produtor semanal (média UF),semanal,980.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-12-04,caroco_algodao,CONAB,GO,Goiás,Preço recebido pelo produtor semanal (média UF),semanal,980.0,R$/t,0.0,,2026-12-11T17:46:37Z
+2026-12-11,caroco_algodao,CONAB,GO,Goiás,Preço recebido pelo produtor semanal (média UF),semanal,1010.0,R$/t,3.06,,2026-12-16T09:36:50Z
 2025-12-31,caroco_algodao,CONAB,MA,Maranhão,Preço recebido pelo produtor mensal (média UF),mensal,1100.0,R$/t,,,2026-12-11T17:46:37Z
 2026-01-31,caroco_algodao,CONAB,MA,Maranhão,Preço recebido pelo produtor mensal (média UF),mensal,1150.0,R$/t,4.55,,2026-12-11T17:46:37Z
 2026-02-28,caroco_algodao,CONAB,MA,Maranhão,Preço recebido pelo produtor mensal (média UF),mensal,1150.0,R$/t,0.0,,2026-12-11T17:46:37Z
@@ -807,6 +814,7 @@ data,produto,fonte,uf,praca,indicador,frequencia,valor,unidade,variacao_pct,safr
 2026-11-20,caroco_algodao,CONAB,MA,Maranhão,Preço recebido pelo produtor semanal (média UF),semanal,900.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-11-27,caroco_algodao,CONAB,MA,Maranhão,Preço recebido pelo produtor semanal (média UF),semanal,900.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-12-04,caroco_algodao,CONAB,MA,Maranhão,Preço recebido pelo produtor semanal (média UF),semanal,950.0,R$/t,5.56,,2026-12-11T17:46:37Z
+2026-12-11,caroco_algodao,CONAB,MA,Maranhão,Preço recebido pelo produtor semanal (média UF),semanal,950.0,R$/t,0.0,,2026-12-16T09:36:50Z
 2025-12-31,caroco_algodao,CONAB,MS,Mato Grosso do Sul,Preço recebido pelo produtor mensal (média UF),mensal,1170.0,R$/t,,,2026-12-11T17:46:37Z
 2026-01-31,caroco_algodao,CONAB,MS,Mato Grosso do Sul,Preço recebido pelo produtor mensal (média UF),mensal,1200.0,R$/t,2.56,,2026-12-11T17:46:37Z
 2026-02-28,caroco_algodao,CONAB,MS,Mato Grosso do Sul,Preço recebido pelo produtor mensal (média UF),mensal,1200.0,R$/t,0.0,,2026-12-11T17:46:37Z
@@ -910,6 +918,7 @@ data,produto,fonte,uf,praca,indicador,frequencia,valor,unidade,variacao_pct,safr
 2026-11-20,caroco_algodao,CONAB,PI,Piauí,Preço recebido pelo produtor semanal (média UF),semanal,1000.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-11-27,caroco_algodao,CONAB,PI,Piauí,Preço recebido pelo produtor semanal (média UF),semanal,1000.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-12-04,caroco_algodao,CONAB,PI,Piauí,Preço recebido pelo produtor semanal (média UF),semanal,1000.0,R$/t,0.0,,2026-12-11T17:46:37Z
+2026-12-11,caroco_algodao,CONAB,PI,Piauí,Preço recebido pelo produtor semanal (média UF),semanal,1000.0,R$/t,0.0,,2026-12-16T09:36:50Z
 2025-12-31,caroco_algodao,CONAB,MA,Tasso Fragoso,Preço recebido pelo produtor mensal (município),mensal,1100.0,R$/t,,,2026-12-11T17:46:37Z
 2025-12-05,caroco_algodao,CONAB,MA,Tasso Fragoso,Preço recebido pelo produtor semanal (município),semanal,1100.0,R$/t,,,2026-12-11T17:46:37Z
 2025-12-31,caroco_algodao,CONAB,TO,Tocantins,Preço recebido pelo produtor mensal (média UF),mensal,1250.0,R$/t,,,2026-12-11T17:46:37Z
@@ -977,6 +986,7 @@ data,produto,fonte,uf,praca,indicador,frequencia,valor,unidade,variacao_pct,safr
 2026-11-20,caroco_algodao,CONAB,TO,Tocantins,Preço recebido pelo produtor semanal (média UF),semanal,1000.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-11-27,caroco_algodao,CONAB,TO,Tocantins,Preço recebido pelo produtor semanal (média UF),semanal,1000.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-12-04,caroco_algodao,CONAB,TO,Tocantins,Preço recebido pelo produtor semanal (média UF),semanal,1000.0,R$/t,0.0,,2026-12-11T17:46:37Z
+2026-12-11,caroco_algodao,CONAB,TO,Tocantins,Preço recebido pelo produtor semanal (média UF),semanal,1000.0,R$/t,0.0,,2026-12-16T09:36:50Z
 2025-12-31,caroco_algodao,CONAB,PI,Uruçuí,Preço recebido pelo produtor mensal (município),mensal,1220.0,R$/t,,,2026-12-11T17:46:37Z
 2025-12-05,caroco_algodao,CONAB,PI,Uruçuí,Preço recebido pelo produtor semanal (município),semanal,1250.0,R$/t,,,2026-12-11T17:46:37Z
 2025-12-12,caroco_algodao,CONAB,PI,Uruçuí,Preço recebido pelo produtor semanal (município),semanal,1230.0,R$/t,-1.6,,2026-12-11T17:46:37Z
