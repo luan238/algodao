@@ -471,6 +471,7 @@ data,produto,fonte,uf,praca,indicador,frequencia,valor,unidade,variacao_pct,safr
 2026-12-11,caroco_algodao,AIBA,BA,Oeste da Bahia,Preço de caroço de algodão disponível,diaria,953.33,R$/t,0.0,,2026-12-16T09:36:50Z
 2026-12-14,caroco_algodao,AIBA,BA,Oeste da Bahia,Preço de caroço de algodão disponível,diaria,953.33,R$/t,0.0,,2026-12-16T09:36:50Z
 2026-12-15,caroco_algodao,AIBA,BA,Oeste da Bahia,Preço de caroço de algodão disponível,diaria,953.33,R$/t,0.0,,2026-12-16T09:36:50Z
+2026-12-16,caroco_algodao,AIBA,BA,Oeste da Bahia,Preço de caroço de algodão disponível,diaria,953.33,R$/t,0.0,,2026-12-17T01:54:31Z
 2025-12-31,caroco_algodao,CONAB,BA,Bahia,Preço recebido pelo produtor mensal (média UF),mensal,1250.0,R$/t,,,2026-12-11T17:46:37Z
 2026-01-31,caroco_algodao,CONAB,BA,Bahia,Preço recebido pelo produtor mensal (média UF),mensal,1250.0,R$/t,0.0,,2026-12-11T17:46:37Z
 2026-02-28,caroco_algodao,CONAB,BA,Bahia,Preço recebido pelo produtor mensal (média UF),mensal,1210.0,R$/t,-3.2,,2026-12-11T17:46:37Z
