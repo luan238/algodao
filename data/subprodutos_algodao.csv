@@ -1,3 +1,5 @@
 data,produto,fonte,uf,praca,indicador,frequencia,valor,unidade,variacao_pct,safra,coletado_em
 2026-12-10,oleo_algodao,IMEA,MT,Mato Grosso,Preço de óleo de algodão disponível,diaria,5353.0,R$/t,0.03,,2026-12-11T17:27:43Z
+2026-12-17,oleo_algodao,IMEA,MT,Mato Grosso,Preço de óleo de algodão disponível,diaria,5332.88,R$/t,-0.38,,2026-12-18T00:58:03Z
 2026-12-10,torta_algodao,IMEA,MT,Mato Grosso,Preço de torta de algodão,diaria,753.52,R$/t,-0.06,,2026-12-11T17:27:43Z
+2026-12-17,torta_algodao,IMEA,MT,Mato Grosso,Preço de torta de algodão,diaria,745.25,R$/t,-1.1,,2026-12-18T00:58:03Z
